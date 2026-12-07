@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/moonxlsx"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bool(Bool) -> CellValue
+
+pub fn build_zip(Array[ZipEntry]) -> Bytes
+
+pub fn cell_ref(Int32, Int32) -> String
+
+pub fn col_to_name(Int32) -> String
+
+pub fn crc32(Bytes) -> UInt32
+
+pub fn empty() -> CellValue
+
+pub fn number(Double) -> CellValue
+
+pub fn text(String) -> CellValue
+
+pub fn to_xlsx(Workbook) -> Bytes
+
+pub fn xml_declaration() -> String
+
+pub fn xml_escape(String) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub struct Cell {
+  col : Int32
+  value : CellValue
+}
+pub fn Cell::bool(Int32, Bool) -> Self
+pub fn Cell::empty(Int32) -> Self
+pub fn Cell::number(Int32, Double) -> Self
+pub fn Cell::text(Int32, String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub enum CellValue {
+  Text(String)
+  Number(Double)
+  Bool(Bool)
+  Empty
+}
+
+#derive(Eq)
+pub struct Row {
+  index : Int32
+  cells : Array[Cell]
+}
+pub fn Row::from_values(Int32, Array[CellValue]) -> Self
+pub fn Row::new(Int32, Array[Cell]) -> Self
+
+#derive(Eq)
+pub struct Sheet {
+  name : String
+  rows : Array[Row]
+}
+pub fn Sheet::empty(String) -> Self
+pub fn Sheet::new(String, Array[Row]) -> Self
+
+#derive(Eq)
+pub struct Workbook {
+  sheets : Array[Sheet]
+}
+pub fn Workbook::new(Array[Sheet]) -> Self
+pub fn Workbook::single(Sheet) -> Self
+
+#derive(@debug.Debug)
+pub struct ZipEntry {
+  name : String
+  data : Bytes
+}
+pub fn ZipEntry::new(String, Bytes) -> Self
+
+// Type aliases
+
+// Traits

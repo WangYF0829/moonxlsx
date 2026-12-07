@@ -1,0 +1,5 @@
+import {
+  "username/moonxlsx" @lib,
+}
+
+pkgtype(kind: "executable")
