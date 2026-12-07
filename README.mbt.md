@@ -19,7 +19,7 @@
 ## 安装
 
 ```bash
-moon add <your-name>/moonxlsx
+moon add WangYF0829/moonxlsx
 ```
 
 在 `moon.pkg` 中导入：
@@ -27,7 +27,7 @@ moon add <your-name>/moonxlsx
 ```moonbit nocheck
 ///|
 import {
-  "<your-name>/moonxlsx" @lib,
+  "WangYF0829/moonxlsx" @lib,
 }
 ```
 

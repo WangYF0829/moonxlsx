@@ -1,0 +1,5 @@
+import {
+  "WangYF0829/moonxlsx" @lib,
+}
+
+pkgtype(kind: "executable")

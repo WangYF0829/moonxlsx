@@ -1,5 +1,5 @@
 import {
-  "username/moonxlsx" @lib,
+  "WangYF0829/moonxlsx" @lib,
 }
 
 pkgtype(kind: "executable")

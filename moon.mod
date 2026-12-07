@@ -9,13 +9,13 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "username/moonxlsx"
+name = "WangYF0829/moonxlsx"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = ""
+repository = "https://github.com/WangYF0829/moonxlsx"
 
 license = "Apache-2.0"
 

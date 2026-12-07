@@ -8,3 +8,6 @@ target/
 dump.txt
 demo.xlsx
 *.xlsx
+
+# 本地文档，不提交
+手动测试指南.md
