@@ -37,6 +37,11 @@ jobs:
           moon fmt
           git diff --exit-code
 
+      - name: PII check
+        # 发布前门禁：moonmux 曾把作者联系方式发布到 mooncakes，
+        # mooncakes 不支持删除单个版本，无法撤回。这里强制阻断。
+        run: bash scripts/check_pii.sh --strict
+
       - name: moon test
         run: |
           moon test --target all
