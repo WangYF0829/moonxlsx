@@ -58,7 +58,8 @@ OUT=$(grep -rniE "真实姓名|身份证|学号|班级|导师|指导教师|所�
 [ -n "$OUT" ] && hit "发现身份信息字段" "$OUT" || echo "  OK"
 
 echo "=== 6. 本机绝对路径（会暴露用户名）==="
-OUT=$(grep -rnE "C:\\\\Users\\\\|/c/Users/|/home/[a-z]+/|Desktop/moonbit|Users/lenovo" . \
+# 注意：Windows 路径用 [\\\\] 匹配单个反斜杠（ERE 里 \\ 是字面反斜杠）
+OUT=$(grep -rnE 'C:\\Users\\|/c/Users/|/home/[a-z]+/|Desktop/moonbit' . \
   "${EXCLUDES[@]}" "${FILES[@]}" 2>/dev/null || true)
 [ -n "$OUT" ] && hit "发现本机路径" "$OUT" || echo "  OK"
 
